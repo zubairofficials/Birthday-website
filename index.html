@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Azkaw | A Birthday Journey</title>
+    
+    <!-- Tailwind CSS (Reliable CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React & Babel (Reliable CDNs) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --color-bg: #050505;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Atmospheric Background */
+        .atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, #1a0b2e 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, #2e0b1a 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #050505 0%, #000 100%);
+            filter: blur(80px);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in { animation: fadeIn 1s ease-out forwards; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Icons (Inline SVGs for 100% Reliability) ---
+        const HeartIcon = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        );
+
+        const SparklesIcon = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        );
+
+        const GiftIcon = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5H12Z"/></svg>
+        );
+
+        // --- Main App ---
+        const App = () => {
+            const [isUnlocked, setIsUnlocked] = useState(false);
+            const [showLetter, setShowLetter] = useState(false);
+            const [cakeLit, setCakeLit] = useState(false);
+
+            const triggerConfetti = () => {
+                window.confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4e00', '#ffffff', '#ff007a']
+                });
+            };
+
+            useEffect(() => {
+                if (cakeLit) triggerConfetti();
+            }, [cakeLit]);
+
+            // --- Entry Screen ---
+            if (!isUnlocked) {
+                return (
+                    <div className="h-screen w-full flex flex-col items-center justify-center bg-black relative overflow-hidden">
+                        <div className="atmosphere" />
+                        <div className="z-10 text-center animate-fade-in">
+                            <div className="mb-8 inline-block animate-float">
+                                <HeartIcon className="w-16 h-16 text-white/20 fill-white/10" />
+                            </div>
+                            <h1 className="text-4xl md:text-6xl font-serif italic mb-4 tracking-tight">For Azkaw</h1>
+                            <p className="text-white/40 text-xs uppercase tracking-[0.4em] mb-12">A Journey Through Time & Love</p>
+                            <button
+                                onClick={() => setIsUnlocked(true)}
+                                className="px-8 py-4 glass rounded-full text-sm uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95"
+                            >
+                                Open Your Gift
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            // --- Main Journey ---
+            return (
+                <div className="relative bg-black text-white">
+                    <div className="atmosphere" />
+                    
+                    <main className="max-w-4xl mx-auto">
+                        {/* Intro */}
+                        <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+                            <div className="animate-fade-in">
+                                <span className="text-xs uppercase tracking-[0.3em] text-white/40 mb-2 block">The Beginning</span>
+                                <h2 className="text-5xl md:text-7xl font-serif italic mb-12">Happy Birthday, Azkaw</h2>
+                                <p className="text-xl md:text-2xl font-light leading-relaxed text-white/70 max-w-2xl">
+                                    Today isn't just another day. It's the anniversary of the world becoming a little brighter, 
+                                    a little warmer, and infinitely more beautiful.
+                                </p>
+                            </div>
+                        </section>
+
+                        {/* Memories */}
+                        <section className="min-h-screen flex flex-col items-center justify-center px-6">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+                                {[
+                                    { icon: <SparklesIcon className="w-6 h-6"/>, text: "The way you light up every room you walk into." },
+                                    { icon: <SparklesIcon className="w-6 h-6"/>, text: "The magic in your laughter that heals my soul." },
+                                    { icon: <HeartIcon className="w-6 h-6"/>, text: "The kindness you show the world, every single day." },
+                                ].map((item, i) => (
+                                    <div key={i} className="glass p-10 rounded-3xl text-center hover:border-white/20 transition-all">
+                                        <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6">
+                                            {item.icon}
+                                        </div>
+                                        <p className="text-white/80 font-light leading-relaxed">{item.text}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* Letter */}
+                        <section className="min-h-screen flex flex-col items-center justify-center px-6">
+                            {!showLetter ? (
+                                <div 
+                                    className="glass p-12 rounded-[40px] text-center cursor-pointer hover:bg-white/5 transition-all w-full max-w-lg"
+                                    onClick={() => setShowLetter(true)}
+                                >
+                                    <GiftIcon className="w-12 h-12 text-white/40 mx-auto mb-8" />
+                                    <h3 className="text-2xl font-serif italic mb-4">Click to read my heart</h3>
+                                    <p className="text-white/30 text-sm uppercase tracking-widest">Handwritten for you</p>
+                                </div>
+                            ) : (
+                                <div className="glass p-12 md:p-20 rounded-[40px] relative overflow-hidden animate-fade-in w-full">
+                                    <p className="text-lg md:text-xl font-serif italic leading-loose text-white/90">
+                                        Dearest Azkaw,<br /><br />
+                                        As you celebrate another year of your incredible life, I wanted to take a moment to tell you 
+                                        how much you mean to me. You are my anchor, my inspiration, and my greatest joy. <br /><br />
+                                        Watching you grow, achieve, and simply be yourself is the greatest privilege of my life. 
+                                        I hope this year brings you as much happiness as you've brought into mine. <br /><br />
+                                        Forever yours.
+                                    </p>
+                                    <div className="mt-12 pt-12 border-t border-white/10 flex justify-between items-center">
+                                        <span className="text-white/40 text-xs uppercase tracking-widest">March 2026</span>
+                                        <HeartIcon className="w-5 h-5 text-white/20" />
+                                    </div>
+                                </div>
+                            )}
+                        </section>
+
+                        {/* Celebration */}
+                        <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+                            <div className="relative mb-16">
+                                <div className="w-48 h-32 bg-white/5 rounded-t-3xl border-x border-t border-white/10 relative">
+                                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-2 h-12 bg-white/10 rounded-full">
+                                        {!cakeLit ? (
+                                            <button
+                                                onClick={() => setCakeLit(true)}
+                                                className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30"
+                                            >
+                                                <SparklesIcon className="w-4 h-4" />
+                                            </button>
+                                        ) : (
+                                            <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-6 h-10 bg-orange-500 rounded-full blur-[2px] animate-pulse" />
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="w-64 h-4 bg-white/10 rounded-full blur-sm mt-2" />
+                            </div>
+                            <h3 className="text-3xl font-serif italic mb-6">
+                                {cakeLit ? "The world is yours!" : "Light the candle, Azkaw"}
+                            </h3>
+                            {cakeLit && (
+                                <div className="animate-fade-in">
+                                    <p className="text-white/50 mb-8">May all your dreams take flight today.</p>
+                                    <button onClick={triggerConfetti} className="px-6 py-3 border border-white/10 rounded-full text-xs uppercase tracking-widest hover:bg-white/5">More Magic</button>
+                                </div>
+                            )}
+                        </section>
+                    </main>
+
+                    <footer className="py-24 px-6 border-t border-white/5 text-center">
+                        <p className="text-white/20 text-[10px] uppercase tracking-[0.5em]">Designed with love for Azkaw &bull; 2026</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
